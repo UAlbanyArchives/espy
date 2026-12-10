@@ -19,9 +19,7 @@ COPY . /app
 
 # Install gems
 WORKDIR /app
-RUN rm -f Gemfile.lock
-RUN bundle install && \
-    bundle exec ruby -rbundler/setup -e "Bundler.load.specs.each(&:full_gem_path)"
+RUN bundle install
 
 # Use build secret for master key
 RUN --mount=type=secret,id=master_key \
@@ -34,14 +32,21 @@ RUN --mount=type=secret,id=master_key \
 FROM ruby:3.3.4-slim-bookworm
 
 # Install dependencies
-RUN apt-get update -qq && apt-get install -y build-essential apt-utils git cron curl nodejs
+RUN apt-get update -qq && \
+    apt-get install -y \
+      ca-certificates \
+      build-essential \
+      apt-utils \
+      git \
+      cron \
+      curl && \
+    update-ca-certificates && \
+    rm -rf /var/lib/apt/lists/*
 
 # Copy application code from the builder stage and install gems
 COPY --from=builder /app /app
 WORKDIR /app
-RUN rm -f Gemfile.lock
-RUN bundle install && \
-    bundle exec ruby -rbundler/setup -e "Bundler.load.specs.each(&:full_gem_path)"
+RUN bundle install
 
 # Expose port 3000
 ARG DEFAULT_PORT 3000

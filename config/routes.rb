@@ -9,7 +9,7 @@ Rails.application.routes.draw do
     root to: "catalog#index"
       concern :searchable, Blacklight::Routes::Searchable.new
 
-    resource :catalog, only: [:index], as: 'catalog', path: '/catalog', controller: 'catalog' do
+    resource :catalog, only: [], as: 'catalog', path: '/catalog', controller: 'catalog' do
       concerns :searchable
       concerns :range_searchable
 
@@ -33,7 +33,7 @@ Rails.application.routes.draw do
 
     get "fields", to: "fields#index"
 
-    resource :search_history, only: [:index], as: 'search_history', path: '/search_history' do
+    resource :search_history, only: [], as: 'search_history', path: '/search_history' do
       collection do
         delete 'clear'
       end

@@ -1,4 +1,4 @@
-FROM ruby:3.3.4-slim-bookworm AS builder
+FROM ruby:3.4-slim-bookworm AS builder
 
 ENV RAILS_ENV=production
 
@@ -31,7 +31,7 @@ RUN --mount=type=secret,id=master_key \
     rm /app/config/master.key
 
 # Final image
-FROM ruby:3.3.4-slim-bookworm
+FROM ruby:3.4-slim-bookworm
 
 # Install dependencies
 RUN apt-get update -qq && apt-get install -y build-essential apt-utils git cron curl nodejs

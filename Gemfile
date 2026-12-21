@@ -9,7 +9,7 @@ end
 ruby '3.4.13'
 
 # Bundle edge Rails instead: gem 'rails', github: 'rails/rails'
-gem 'rails', '~> 7.2.3.1'
+gem 'rails', '~> 8.1.3'
 # Use sqlite3 as the database for Active Record
 #gem 'sqlite3', '~> 1.7'
 gem 'sqlite3', '>= 2.1'
@@ -90,3 +90,4 @@ gem 'rsolr', '>= 1.0', '< 3'
 gem 'bootstrap', '~> 5.3'
 gem 'twitter-typeahead-rails', '0.11.1.pre.corejavascript'
 gem 'jquery-rails'
+gem "json", "~> 2.10"

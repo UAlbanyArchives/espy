@@ -3,7 +3,7 @@ FROM ruby:3.4-slim-bookworm AS builder
 ENV RAILS_ENV=production
 
 # Install dependencies
-RUN apt-get update -qq && apt-get install -y build-essential apt-utils git cron curl nodejs
+RUN apt-get update -qq && apt-get install -y build-essential apt-utils git cron curl nodejs libyaml-dev
 
 # Add crontab file in the cron directory
 COPY ./config/espy-cron /etc/cron.d/espy-cron
@@ -39,6 +39,7 @@ RUN apt-get update -qq && \
       apt-utils \
       git \
       cron \
+      libyaml-dev \
       curl && \
     update-ca-certificates && \
     rm -rf /var/lib/apt/lists/*

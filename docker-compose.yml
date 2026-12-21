@@ -3,7 +3,7 @@ services:
     image: ruby:3.4-slim-bookworm
     container_name: espy-dev
     ports:
-      - '3001:3000'
+      - '3000:3000'
     volumes:
       - '.:/app'
       - '../grenander:/grenander'
